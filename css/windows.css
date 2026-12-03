@@ -1,0 +1,18 @@
+.app-window { position: absolute; min-width: 320px; min-height: 240px; display: flex; flex-direction: column; overflow: hidden; resize: both; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: 0 14px 45px rgba(0,0,0,.24), 0 1px 3px rgba(0,0,0,.12); backdrop-filter: blur(28px) saturate(135%); transition: border-color var(--fast), box-shadow var(--fast), opacity var(--fast); }
+.app-window.focused { border-color: var(--border-strong); box-shadow: var(--shadow); }
+.app-window.opening { opacity: 0; transform: translateY(12px) scale(.98); }
+.app-window.restoring { animation: windowRestore .18s ease-out; }
+.app-window.closing { opacity: 0; transform: scale(.97); pointer-events: none; }
+.app-window.dragging { transition: none; user-select: none; will-change: left, top; }
+.app-window.maximized { inset: 8px 10px 10px !important; width: auto !important; height: auto !important; resize: none; border-radius: 15px; }
+@keyframes windowRestore { from { opacity: 0; transform: translateY(15px) scale(.98); } }
+.window-titlebar { height: 47px; min-height: 47px; padding: 0 8px 0 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); background: var(--surface-soft); user-select: none; touch-action: none; cursor: default; }
+.window-identity { min-width: 0; display: flex; align-items: center; gap: 9px; color: var(--text-soft); }
+.window-identity > svg { width: 17px; height: 17px; color: var(--accent); }
+.window-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 620; }
+.window-controls { display: flex; align-items: center; gap: 2px; }
+.window-control { width: 34px; height: 32px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; color: var(--muted); background: transparent; transition: background var(--fast), color var(--fast); }
+.window-control svg { width: 15px; height: 15px; stroke-width: 1.7; }
+.window-control:hover { color: var(--text); background: var(--surface-hover); }
+.window-control.close:hover { color: #fff; background: #e05064; }
+.window-content { position: relative; min-width: 0; min-height: 0; flex: 1; overflow: hidden; }

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-wallpaper="aurora">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e17">
+  <meta name="description" content="Nimbus OS — a polished, browser-based desktop environment.">
+  <title>Nimbus OS</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/windows.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/filesystem.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/window-manager.js"></script>
+  <script defer src="js/apps/file-explorer.js"></script>
+  <script defer src="js/apps/terminal.js"></script>
+  <script defer src="js/apps/editor.js"></script>
+  <script defer src="js/apps/settings.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-logo" viewBox="0 0 24 24"><path d="M7.5 18.5h9.7a4.3 4.3 0 0 0 .6-8.55A6.2 6.2 0 0 0 6 8.3a5.1 5.1 0 0 0 1.5 10.2Z"/><path d="m12 6 .7 2.3L15 9l-2.3.7L12 12l-.7-2.3L9 9l2.3-.7L12 6Z"/></symbol>
+    <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7.5V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z"/><path d="M3 9h18"/></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2Z"/><path d="M14 2v5h5"/></symbol>
+    <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2Z"/><path d="M14 2v5h5M9 12h6m-6 4h6m-6-8h2"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15.06 4.6a1.7 1.7 0 0 0 1.88-.34L17 4.2 19.83 7l-.06.06a1.7 1.7 0 0 0-.34 1.88A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.2 16.2 4.3 4.3"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-folder-plus" viewBox="0 0 24 24"><path d="M3 7.5V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z"/><path d="M3 9h18m-9 3v6m-3-3h6"/></symbol>
+    <symbol id="icon-file-plus" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6V2Z"/><path d="M14 2v5h5m-7 4v6m-3-3h6"/></symbol>
+    <symbol id="icon-minimize" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-maximize" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="icon-restore" viewBox="0 0 24 24"><rect x="7" y="7" width="12" height="12" rx="2"/><path d="M16 7V5H5v11h2"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10M9 21v-7h6v7"/></symbol>
+    <symbol id="icon-desktop" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="icon-drive" viewBox="0 0 24 24"><path d="M4 13h16l2 5v2H2v-2l2-5Z"/><path d="m6 4-2 9m14-9 2 9M6 4h12M17 17h2"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/></symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4V3Z"/><path d="M8 3v6h8V3M8 21v-8h8v8"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18h1.5a1.5 1.5 0 0 0 0-3H13a2 2 0 0 1 0-4h2.5A5.5 5.5 0 0 0 21 8.5C21 5.5 17 3 12 3Z"/><circle cx="7.5" cy="10.5" r=".8"/><circle cx="10" cy="6.8" r=".8"/><circle cx="15" cy="7" r=".8"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.3 3.7 2.2 18a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.7-1L20 12M4 12l2.2 5a7 7 0 0 0 11.7-1"/></symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M7 16h10"/></symbol>
+    <symbol id="icon-external" viewBox=" 0 0 24 24"><path d="M14 4h6v6m0-6-9 9"/><path d="M18 13v7H4V6h7"/></symbol>
+  </svg>
+
+  <div id="boot-screen" class="boot-screen" aria-label="Starting Nimbus OS">
+    <div class="boot-logo"><svg><use href="#icon-logo"></use></svg></div>
+    <div class="boot-wordmark">nimbus</div>
+    <div class="boot-progress"><span></span></div>
+  </div>
+
+  <main id="desktop" class="desktop" aria-label="Nimbus desktop">
+    <div class="wallpaper" aria-hidden="true"><span class="orb orb-one"></span><span class="orb orb-two"></span><span class="orb orb-three"></span><span class="wallpaper-grid"></span></div>
+
+    <section class="desktop-welcome" aria-label="Date and time">
+      <div class="welcome-kicker"><span class="status-dot"></span> Your space, in the cloud</div>
+      <div id="hero-time" class="hero-time">09:41</div>
+      <div id="hero-date" class="hero-date">Thursday, December 3</div>
+    </section>
+
+    <nav id="desktop-icons" class="desktop-icons" aria-label="Desktop shortcuts"></nav>
+    <section id="windows-layer" class="windows-layer" aria-label="Application windows"></section>
+
+    <section id="start-menu" class="start-menu popover" aria-label="Application launcher" hidden>
+      <div class="start-header">
+        <div><span class="eyebrow">YOUR WORKSPACE</span><h2>Good to see you.</h2></div>
+        <div class="user-avatar" aria-label="Nimbus user">N</div>
+      </div>
+      <label class="launcher-search"><svg><use href="#icon-search"></use></svg><input id="launcher-search-input" type="search" placeholder="Search applications…" autocomplete="off" aria-label="Search applications"><kbd>ESC</kbd></label>
+      <div class="launcher-section-title"><span>Applications</span><span id="launcher-count"></span></div>
+      <div id="launcher-apps" class="launcher-apps"></div>
+      <div id="launcher-empty" class="launcher-empty" hidden>No applications match your search.</div>
+      <div class="start-footer">
+        <button id="launcher-files" class="user-chip"><span class="user-avatar small">N</span><span><strong>Nimbus User</strong><small>Local session</small></span></button>
+        <button id="launcher-settings" class="icon-button" aria-label="Open settings" title="Settings"><svg><use href="#icon-settings"></use></svg></button>
+      </div>
+    </section>
+
+    <section id="calendar-popover" class="calendar-popover popover" aria-label="Calendar" hidden>
+      <div class="calendar-header"><button id="calendar-prev" class="icon-button" aria-label="Previous month"><svg><use href="#icon-arrow-left"></use></svg></button><strong id="calendar-title"></strong><button id="calendar-next" class="icon-button" aria-label="Next month"><svg><use href="#icon-arrow-right"></use></svg></button></div>
+      <div class="calendar-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div id="calendar-days" class="calendar-days"></div>
+      <button id="calendar-today" class="text-button full-width">Back to today</button>
+    </section>
+
+    <footer id="taskbar" class="taskbar" aria-label="Taskbar">
+      <button id="launcher-button" class="launcher-button" aria-label="Open application launcher" aria-expanded="false" title="Applications"><svg><use href="#icon-logo"></use></svg></button>
+      <div class="taskbar-divider"></div>
+      <div id="taskbar-apps" class="taskbar-apps" aria-label="Open applications"></div>
+      <div class="taskbar-spacer"></div>
+      <button id="theme-cycle" class="tray-button" aria-label="Change color theme" title="Change theme"><svg><use href="#icon-moon"></use></svg></button>
+      <button id="clock-button" class="clock-button" aria-label="Open calendar" aria-expanded="false"><span id="taskbar-time">09:41</span><span id="taskbar-date">Dec 3</span></button>
+    </footer>
+  </main>
+
+  <div id="context-menu" class="context-menu" hidden></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <div id="dialog-root"></div>
+  <noscript><div class="noscript">Nimbus OS needs JavaScript enabled to run.</div></noscript>
+</body>
+</html>

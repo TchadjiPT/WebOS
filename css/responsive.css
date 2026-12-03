@@ -1,0 +1,85 @@
+@media (max-width: 900px) {
+  .desktop-welcome { right: 38px; }
+  .start-menu { left: 14px; }
+  .calendar-popover { right: 14px; }
+  .explorer-sidebar { width: 155px; }
+  .file-grid.view-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  :root { --taskbar-height: 58px; --taskbar-bottom: 8px; }
+  .desktop-welcome { top: 40px; right: 24px; }
+  .welcome-kicker { font-size: 9px; }
+  .hero-time { font-size: 62px; }
+  .hero-date { margin-top: 10px; font-size: 14px; }
+  .desktop-icons { top: 190px; left: 13px; right: 13px; bottom: 80px; width: auto; flex-direction: row; flex-wrap: wrap; align-content: flex-start; gap: 5px; }
+  .desktop-shortcut { width: 76px; min-height: 80px; padding: 7px 3px; }
+  .desktop-shortcut-icon { width: 43px; height: 43px; border-radius: 13px; }
+  .desktop-shortcut-icon svg { width: 24px; height: 24px; }
+  .desktop-shortcut-label { font-size: 10px; }
+  .windows-layer { inset: 0 0 calc(var(--taskbar-height) + var(--taskbar-bottom) + 4px); }
+  .app-window, .app-window.maximized { inset: 5px !important; width: auto !important; height: auto !important; min-width: 0; min-height: 0; resize: none; border-radius: 14px; }
+  .window-titlebar { min-height: 43px; height: 43px; padding-left: 12px; touch-action: auto; }
+  .window-control.maximize { display: none; }
+  .window-control { width: 32px; }
+  .window-title { font-size: 11px; }
+  .taskbar { width: calc(100% - 16px); padding: 6px 7px; gap: 4px; border-radius: 17px; }
+  .launcher-button { width: 44px; height: 44px; border-radius: 13px; }
+  .launcher-button svg { width: 26px; height: 26px; }
+  .taskbar-app { width: 41px; height: 42px; }
+  .taskbar-divider { margin: 0; }
+  .tray-button { width: 36px; }
+  .clock-button { min-width: 55px; padding: 4px 6px; }
+  #taskbar-date { display: none; }
+  .start-menu { left: 8px; bottom: 74px; width: calc(100% - 16px); max-width: none; max-height: calc(100vh - 90px); overflow-y: auto; padding: 18px; }
+  .start-footer { margin: 17px -18px -18px; }
+  .launcher-apps { grid-template-columns: repeat(4, 1fr); }
+  .calendar-popover { right: 8px; bottom: 74px; width: min(310px, calc(100% - 16px)); }
+  .toast-region { right: 10px; bottom: 80px; }
+  .explorer-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .explorer-sidebar { width: auto; padding: 7px; display: flex; gap: 4px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar-label, .sidebar-storage { display: none; }
+  .sidebar-link { min-width: max-content; padding: 7px 10px; }
+  .sidebar-link svg { width: 16px; }
+  .explorer-main { min-height: 0; }
+  .file-grid.view-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .file-item { min-height: 92px; }
+  .explorer-toolbar { padding: 7px; gap: 4px; }
+  .toolbar-group { gap: 1px; }
+  .explorer-search { min-width: 100px; }
+  .breadcrumb { min-width: 100px; }
+  .new-file-label { display: none; }
+  .editor-findbar { flex-wrap: wrap; }
+  .settings-body { padding: 20px; }
+  .settings-section { padding: 18px; }
+  .theme-options { grid-template-columns: 1fr; }
+  .theme-option { flex-direction: row; align-items: center; padding: 10px; }
+  .theme-preview { width: 85px; height: 54px; flex: 0 0 auto; }
+  .wallpaper-options { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .desktop-welcome { right: 18px; }
+  .hero-time { font-size: 52px; }
+  .desktop-icons { top: 165px; }
+  .tray-button { display: none; }
+  .taskbar-spacer { min-width: 0; }
+  .launcher-apps { grid-template-columns: repeat(3, 1fr); }
+  .explorer-search { order: 3; flex-basis: 100%; }
+  .explorer-actions .view-toggle { display: none; }
+  .file-grid.view-list { grid-template-columns: 1fr; }
+  .file-grid.view-list .file-item { grid-template-columns: 28px 1fr; }
+  .file-grid.view-list .file-meta { display: none; }
+  .settings-body { padding: 12px; }
+  .settings-section { padding: 15px; }
+  .storage-actions { flex-direction: column; align-items: stretch; }
+  .shortcut-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@media (max-height: 560px) and (min-width: 701px) {
+  .desktop-welcome { top: 25px; }
+  .hero-time { font-size: 58px; }
+  .hero-date { margin-top: 8px; }
+  .desktop-icons { top: 12px; }
+  .start-menu { max-height: calc(100vh - 100px); overflow-y: auto; }
+}
